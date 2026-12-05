@@ -1,0 +1,4 @@
+BalanceSegment,Customers,Churned,ChurnRate,VsOverall
+High Balance,3192,772,24.19,3.82
+Low Balance,3191,765,23.97,3.6
+Zero Balance,3617,500,13.82,-6.55

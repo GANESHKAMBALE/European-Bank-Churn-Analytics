@@ -1,0 +1,4 @@
+BalanceSegment,total_customers,churned_customers,churn_rate
+High Balance,3192,772,24.19
+Low Balance,3191,765,23.97
+Zero Balance,3617,500,13.82

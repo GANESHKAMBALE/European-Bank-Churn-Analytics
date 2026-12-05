@@ -1,0 +1,4 @@
+TenureSegment,Customers,Churned,ChurnRate,VsOverall
+New (0-2 yrs),2496,528,21.15,0.78
+Mid-term (3-7 yrs),5005,998,19.94,-0.43
+Long-term (8-10 yrs),2499,511,20.45,0.08

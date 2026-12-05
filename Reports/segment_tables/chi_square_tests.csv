@@ -1,0 +1,9 @@
+Factor,ChiSquare,DegreesOfFreedom,PValue,RelatedToChurn(5%)
+Geography,301.3,2,3.8303176053541544e-66,Yes
+Gender,112.9,1,2.2482100097131755e-26,Yes
+ActivityStatus,243.0,1,8.785858269303832e-55,Yes
+AgeGroup,1231.0,3,1.4053660551652178e-266,Yes
+NumOfProducts,1503.6,3,0.0,Yes
+CreditSegment,5.7,2,0.05914111578562581,No
+TenureSegment,1.5,2,0.46644501604326516,No
+HasCrCard,0.5,1,0.49237236141554686,No

@@ -1,0 +1,5 @@
+AgeGroup,total_customers,churned_customers,churn_rate
+Middle-aged (46-60),1647,842,51.12
+Senior (>60),464,115,24.78
+Adult (30-45),6248,956,15.3
+Young (<30),1641,124,7.56

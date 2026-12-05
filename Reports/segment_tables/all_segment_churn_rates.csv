@@ -1,0 +1,21 @@
+SegmentType,Segment,Customers,Churned,ChurnRate,VsOverall
+Geography,France,5014,810,16.15,-4.22
+Geography,Germany,2509,814,32.44,12.07
+Geography,Spain,2477,413,16.67,-3.7
+Gender,Female,4543,1139,25.07,4.7
+Gender,Male,5457,898,16.46,-3.91
+AgeGroup,Young (<30),1641,124,7.56,-12.81
+AgeGroup,Adult (30-45),6248,956,15.3,-5.07
+AgeGroup,Middle-aged (46-60),1647,842,51.12,30.75
+AgeGroup,Senior (>60),464,115,24.78,4.41
+CreditSegment,Low,2534,556,21.94,1.57
+CreditSegment,Medium,5003,981,19.61,-0.76
+CreditSegment,High,2463,500,20.3,-0.07
+TenureSegment,New (0-2 yrs),2496,528,21.15,0.78
+TenureSegment,Mid-term (3-7 yrs),5005,998,19.94,-0.43
+TenureSegment,Long-term (8-10 yrs),2499,511,20.45,0.08
+BalanceSegment,High Balance,3192,772,24.19,3.82
+BalanceSegment,Low Balance,3191,765,23.97,3.6
+BalanceSegment,Zero Balance,3617,500,13.82,-6.55
+ActivityStatus,Active,5151,735,14.27,-6.1
+ActivityStatus,Inactive,4849,1302,26.85,6.48

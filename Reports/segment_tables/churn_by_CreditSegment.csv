@@ -1,0 +1,4 @@
+CreditSegment,Customers,Churned,ChurnRate,VsOverall
+Low,2534,556,21.94,1.57
+Medium,5003,981,19.61,-0.76
+High,2463,500,20.3,-0.07

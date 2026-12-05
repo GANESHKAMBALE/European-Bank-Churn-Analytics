@@ -1,0 +1,4 @@
+Geography,total_customers,churned_customers,churn_rate,geographic_risk_index
+Germany,2509,814,32.44,1.59
+Spain,2477,413,16.67,0.82
+France,5014,810,16.15,0.79

@@ -1,0 +1,32 @@
+Segment,Customers,Churned,ChurnRate
+Middle-aged (46-60) + Inactive,787,538,68.36
+Germany + Middle-aged (46-60),502,338,67.33
+France + Middle-aged (46-60),749,343,45.79
+Germany + Inactive,1261,518,41.08
+Spain + Middle-aged (46-60),396,161,40.66
+Germany + Senior (>60),113,44,38.94
+Germany + Female,1193,448,37.55
+Middle-aged (46-60) + Active,860,304,35.35
+Germany + Male,1316,366,27.81
+Germany + Adult (30-45),1522,385,25.3
+Germany + Active,1248,296,23.72
+Spain + Inactive,1165,272,23.35
+Spain + Female,1089,231,21.21
+France + Inactive,2423,512,21.13
+Spain + Senior (>60),120,25,20.83
+France + Female,2261,460,20.34
+France + Senior (>60),231,46,19.91
+Adult (30-45) + Inactive,3169,612,19.31
+Spain + Male,1388,182,13.11
+France + Male,2753,350,12.71
+Germany + Young (<30),372,47,12.63
+Spain + Adult (30-45),1558,195,12.52
+France + Adult (30-45),3168,376,11.87
+France + Active,2591,298,11.5
+Senior (>60) + Active,375,42,11.2
+Adult (30-45) + Active,3079,344,11.17
+Spain + Active,1312,141,10.75
+Young (<30) + Inactive,804,79,9.83
+Spain + Young (<30),403,32,7.94
+Young (<30) + Active,837,45,5.38
+France + Young (<30),866,45,5.2

@@ -1,0 +1,8 @@
+AgeGroup,ActivityStatus,total_customers,churned_customers,churn_rate
+Middle-aged (46-60),Inactive,787,538,68.36
+Middle-aged (46-60),Active,860,304,35.35
+Adult (30-45),Inactive,3169,612,19.31
+Senior (>60),Active,375,42,11.2
+Adult (30-45),Active,3079,344,11.17
+Young (<30),Inactive,804,79,9.83
+Young (<30),Active,837,45,5.38

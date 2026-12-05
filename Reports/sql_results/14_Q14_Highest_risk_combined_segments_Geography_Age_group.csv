@@ -1,0 +1,11 @@
+Geography,AgeGroup,total_customers,churned_customers,churn_rate
+Germany,Middle-aged (46-60),502,338,67.33
+France,Middle-aged (46-60),749,343,45.79
+Spain,Middle-aged (46-60),396,161,40.66
+Germany,Senior (>60),113,44,38.94
+Germany,Adult (30-45),1522,385,25.3
+Spain,Senior (>60),120,25,20.83
+France,Senior (>60),231,46,19.91
+Germany,Young (<30),372,47,12.63
+Spain,Adult (30-45),1558,195,12.52
+France,Adult (30-45),3168,376,11.87

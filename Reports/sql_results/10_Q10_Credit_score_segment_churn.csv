@@ -1,0 +1,4 @@
+CreditSegment,total_customers,churned_customers,churn_rate
+High,2463,500,20.3
+Low,2534,556,21.94
+Medium,5003,981,19.61

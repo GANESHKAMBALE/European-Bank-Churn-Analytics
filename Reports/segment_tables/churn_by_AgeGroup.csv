@@ -1,0 +1,5 @@
+AgeGroup,Customers,Churned,ChurnRate,VsOverall
+Young (<30),1641,124,7.56,-12.81
+Adult (30-45),6248,956,15.3,-5.07
+Middle-aged (46-60),1647,842,51.12,30.75
+Senior (>60),464,115,24.78,4.41
