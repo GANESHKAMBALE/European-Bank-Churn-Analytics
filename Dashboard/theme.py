@@ -5,7 +5,7 @@ CORAL, TEAL, GOLD = "#FF7A7A", "#2DD4BF", "#F5B942"
 CSS = """<style>
 .stApp{background:#0B1220}
 section[data-testid="stSidebar"]{background:#0F1828;border-right:1px solid #1F2D47}
-.block-container{padding-top:1.6rem;max-width:1500px}
+.block-container,[data-testid="stMainBlockContainer"]{padding-top:4.2rem;max-width:1500px}
 div[data-testid="stMetric"]{background:#121A2B;border:1px solid #1F2D47;border-radius:14px;padding:12px 16px}
 button[data-baseweb="tab"]{font-weight:600}
 .kpi,.card{background:#121A2B;border:1px solid #1F2D47;border-radius:16px;padding:18px 20px;box-sizing:border-box;animation:rise .6s ease backwards;transition:transform .2s,border-color .2s}

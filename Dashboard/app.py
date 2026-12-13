@@ -70,34 +70,7 @@ elif status_f == "Retained only":
 
 st.sidebar.caption(f"{len(df):,} of {len(full):,} customers selected")
 
-
-st.markdown("""
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap');
-
-.dashboard-main-title {
-    font-family: 'Space Grotesk', sans-serif !important;
-    font-size: 28px !important;
-    font-weight: 700 !important;
-    line-height: 1.4 !important;
-    letter-spacing: -0.8px;
-    margin: 6px 0 5px 0;
-    padding: 5px 0;
-    color: #F8FAFC;
-    overflow: visible;
-}
-
-.dashboard-main-title span {
-    color: #2DD4BF;
-}
-</style>
-
-<div class="dashboard-main-title">
-    European Bank <span>/ Churn Intelligence</span>
-</div>
-""", unsafe_allow_html=True)
-
-st.caption("Dataset: France, Germany and Spain, year 2025. Findings describe associations, not proven causes.")
+st.markdown('<div style="font-size:26px;font-weight:700;margin-bottom:4px">European Bank <span style="color:#2DD4BF">/ Churn Intelligence</span></div>', unsafe_allow_html=True)
 st.caption("Dataset: France, Germany and Spain, year 2025. Findings describe associations, not proven causes.")
 
 if df.empty:
@@ -235,8 +208,7 @@ with tab1:
             st.pyplot(pie_churn(df))
         with right:
             st.subheader("Customers by Country")
-            st.bar_chart(df["Geography"].value_counts())
-            st.subheader("Churn Rate by Gender")
+            st.bar_chart(df["Geography"].value_counts(), color="#5B7CB5")
             st.pyplot(bar_churn(churn_table(df, "Gender"), "Gender", "Churn Rate by Gender", OVERALL_RATE))
 
         st.subheader("Churn by Customer Activity and Number of Products")
@@ -262,7 +234,7 @@ with tab2:
         st.pyplot(bar_churn(geo, "Geography", "Churn Rate by Country", OVERALL_RATE))
     with g2:
         st.subheader("Customers by Country")
-        st.bar_chart(geo.set_index("Geography")["Customers"])
+        st.bar_chart(geo.set_index("Geography")["Customers"], color="#5B7CB5")
         st.subheader("Churn Rate: Country and Activity")
         pivot = (df.pivot_table(index="Geography", columns="ActivityStatus",
                                 values="Exited", aggfunc="mean") * 100).round(2)
@@ -291,8 +263,8 @@ with tab3:
     n1, n2 = st.columns(2)
     for col, seg in zip((n1, n2), ("New (0-2 yrs)", "Long-term (8-10 yrs)")):
         sub = df[df["TenureSegment"] == seg]
-        col.metric(f"{seg}: churn rate", f"{pct(int(sub['Exited'].sum()), len(sub)):.2f}%",
-                   delta=f"{len(sub):,} customers", delta_color="off")
+        col.metric(f"{seg}: churn rate", f"{pct(int(sub['Exited'].sum()), len(sub)):.2f}%")
+        col.caption(f"{len(sub):,} customers")
 
 # ---------------- Tab 4: High-Value ----------------
 with tab4:

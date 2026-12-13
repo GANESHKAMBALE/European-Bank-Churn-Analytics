@@ -32,7 +32,9 @@ def bar_churn(table, x, title, benchmark=None):
     fig, ax = plt.subplots(figsize=(6.5, 3.8))
     labels = table[x].astype(str)
     if benchmark is not None:
-        colors = [CHURNED_COLOR if v >= benchmark * 1.5 else "#F5B942" if v > benchmark else RETAINED_COLOR
+        # bars within 10% of the average stay neutral, so small differences do not look like a signal
+        colors = [BAR_COLOR if abs(v - benchmark) <= benchmark * 0.10
+                  else CHURNED_COLOR if v >= benchmark * 1.5 else "#F5B942" if v > benchmark else RETAINED_COLOR
                   for v in table["ChurnRate"]]
     else:
         colors = BAR_COLOR
