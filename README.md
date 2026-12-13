@@ -2,7 +2,7 @@
 
 A finance analytics project built for the Unified Mentor Data Analytics Internship. It analyses 10,000 retail bank customers from France, Germany and Spain (year 2025), finds which customer groups are leaving, measures the revenue at risk, and presents the results in an interactive Streamlit dashboard.
 
-**Live dashboard:** `<add your Streamlit app link here>`
+**Live dashboard:** `<https://european-bank-churn-1499.streamlit.app/>`
 **Research paper:** `Reports/Research_Paper.docx` (PDF copy in `Reports/`)
 **Executive summary:** `Reports/Executive_Summary.docx`
 

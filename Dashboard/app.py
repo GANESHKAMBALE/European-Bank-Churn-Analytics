@@ -2,9 +2,11 @@ import pandas as pd
 import streamlit as st
 from pathlib import Path
 
-from charts import churn_table, bar_churn, pie_churn, age_histogram
+from charts import churn_table, bar_churn, pie_churn, age_histogram, country_map
+from theme import CSS, CORAL, TEAL, GOLD, risk_color, kpi, card, hbar, paired, heat_cell, donut
 
 st.set_page_config(page_title="European Bank Churn Analytics", layout="wide")
+st.markdown(CSS, unsafe_allow_html=True)
 
 DATA_FILE = (Path(__file__).resolve().parent.parent
              / "Dataset" / "cleaned" / "European_Bank_Segmented.csv")
@@ -68,7 +70,7 @@ elif status_f == "Retained only":
 
 st.sidebar.caption(f"{len(df):,} of {len(full):,} customers selected")
 
-st.title("European Bank: Customer Segmentation & Churn Analytics")
+st.markdown('<div style="font-size:26px;font-weight:700;margin-bottom:4px">European Bank <span style="color:#2DD4BF">/ Churn Intelligence</span></div>', unsafe_allow_html=True)
 st.caption("Dataset: France, Germany and Spain, year 2025. Findings describe associations, not proven causes.")
 
 if df.empty:
@@ -81,37 +83,144 @@ retained = total - churned
 rate = pct(churned, total)
 
 tab1, tab2, tab3, tab4, tab5 = st.tabs(
-    ["Overall Summary", "Geography Analysis", "Age and Tenure", "High-Value Churn Explorer",
+    ["Executive Overview", "Geography Analysis", "Age and Tenure", "High-Value Churn Explorer",
      "Drill-Down and Revenue Risk"]
 )
 
-# ---------------- Tab 1: Overall ----------------
+# ---------------- Tab 1: Executive overview ----------------
+ISO = {"FRA": "France", "DEU": "Germany", "ESP": "Spain"}
+MID = "Middle-aged (46-60)"
+
+
+def country_panel(data, country):
+    sub = data if country == "All" else data[data["Geography"] == country]
+    n = len(sub)
+    ch = int(sub["Exited"].sum())
+    r = pct(ch, n)
+    lost = sub.loc[sub["Exited"] == 1, "Balance"].sum()
+    mid = sub[sub["AgeGroup"] == MID]
+    act = sub[sub["ActivityStatus"] == "Active"]
+    ina = sub[sub["ActivityStatus"] == "Inactive"]
+    ar, ir = pct(int(act["Exited"].sum()), len(act)), pct(int(ina["Exited"].sum()), len(ina))
+    stats = [("Customers", f"{n:,}"), ("Churned", f"{ch:,}"), ("Risk index", f"{r / OVERALL_RATE:.2f}"),
+             ("Age 46-60 churn", f"{pct(int(mid['Exited'].sum()), len(mid)):.2f}%"),
+             ("Share of all churn", f"{pct(ch, churned):.2f}%"),
+             ("Balance lost", f"{lost / 1e6:.1f}M ({pct(lost, sub['Balance'].sum()):.2f}%)")]
+    tips = "".join(f'<div class="tip"><div class="s">{a}</div><b>{b}</b></div>' for a, b in stats)
+    name = "All three countries" if country == "All" else country
+    return (f'<div class="card"><div class="ks">Selected</div><div style="font-size:22px;font-weight:700">{name}</div>'
+            f'<div class="kv" style="color:{risk_color(r, OVERALL_RATE)}">{r:.2f}% <span class="ks">churn rate</span></div>'
+            f'<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0">{tips}</div>'
+            + hbar("Active", ar, TEAL, f"{ar:.2f}%", 64, 1.6) + hbar("Inactive", ir, CORAL, f"{ir:.2f}%", 64, 1.6) + "</div>")
+
+
 with tab1:
-    c1, c2, c3, c4 = st.columns(4)
-    c1.metric("Total Customers", f"{total:,}")
-    c2.metric("Retained", f"{retained:,}")
-    c3.metric("Churned", f"{churned:,}")
-    c4.metric("Churn Rate", f"{rate:.2f}%", delta=f"{rate - OVERALL_RATE:+.2f} pts vs all customers",
-              delta_color="inverse")
+    seg = df[(df["AgeGroup"] == MID) & (df["ActivityStatus"] == "Inactive")]
+    if churned:
+        st.markdown(f'<div class="ins"><span class="tag">INSIGHT</span><span><b>Inactive customers aged 46-60</b> are '
+                    f'{pct(len(seg), total):.1f}% of the selected customers but cause '
+                    f'{pct(int(seg["Exited"].sum()), churned):.1f}% of the churn.</span></div>', unsafe_allow_html=True)
 
-    left, right = st.columns(2)
-    with left:
-        st.pyplot(pie_churn(df))
-    with right:
-        st.subheader("Customers by Country")
-        st.bar_chart(df["Geography"].value_counts())
-        st.subheader("Churn Rate by Gender")
-        st.pyplot(bar_churn(churn_table(df, "Gender"), "Gender", "Churn Rate by Gender", OVERALL_RATE))
+    total_bal = df["Balance"].sum()
+    lost_bal = df.loc[df["Exited"] == 1, "Balance"].sum()
+    lost_share = pct(lost_bal, total_bal)
+    geo_t = churn_table(df, "Geography").sort_values("ChurnRate", ascending=False)
+    top = geo_t.iloc[0]
+    act_t = churn_table(df, "ActivityStatus").set_index("ActivityStatus")["ChurnRate"]
+    ratio = act_t.get("Inactive", 0) / act_t["Active"] if act_t.get("Active", 0) else 0
+    hv = df[df["HighValue"] == 1]
+    kpis = [
+        ("Overall churn", f"{rate:.2f}%", f"{churned:,} of {total:,} customers", "#E6EDF7"),
+        ("Balance lost", f"{lost_share:.2f}%", f"{lost_bal / 1e6:.1f}M held by churned customers", CORAL),
+        ("Highest-risk country", top["Geography"], f"{top['ChurnRate']:.2f}% churn, risk index {top['ChurnRate'] / OVERALL_RATE:.2f}", GOLD),
+        ("Inactive vs active", f"{ratio:.2f}x", f"{act_t.get('Inactive', 0):.2f}% vs {act_t.get('Active', 0):.2f}% churn", "#E6EDF7"),
+        ("High-value churn ratio", f"{pct(int(hv['Exited'].sum()), churned):.2f}%",
+         f"{pct(int(hv['Exited'].sum()), len(hv)):.2f}% churn inside the group", "#E6EDF7"),
+    ]
+    for i, (col, k) in enumerate(zip(st.columns(5), kpis)):
+        col.markdown(kpi(k[0], k[1], k[2], k[3], i), unsafe_allow_html=True)
+    st.write("")
 
-    st.subheader("Churn by Customer Activity and Number of Products")
-    a, b = st.columns(2)
-    with a:
-        st.pyplot(bar_churn(churn_table(df, "ActivityStatus"), "ActivityStatus",
-                            "Active vs Inactive", OVERALL_RATE))
-    with b:
-        st.pyplot(bar_churn(churn_table(df, "NumOfProducts"), "NumOfProducts",
-                            "By Number of Products", OVERALL_RATE))
-        st.caption("Groups with 3 and 4 products are small, so read them carefully.")
+    r1, r2, r3 = st.columns([1.05, 0.85, 1.4])
+    hm = ('<div class="hm"><div class="l"></div><div class="l" style="text-align:center">Active</div>'
+          '<div class="l" style="text-align:center">Inactive</div>')
+    for ag in AGE_ORDER:
+        hm += '<div class="l">' + ag.replace("<", "&lt;").replace(">", "&gt;") + '</div>'
+        for st_name in ("Active", "Inactive"):
+            cell = df[(df["AgeGroup"] == ag) & (df["ActivityStatus"] == st_name)]
+            hm += heat_cell(pct(int(cell["Exited"].sum()), len(cell)), len(cell))
+    r1.markdown(card("Risk matrix: churn rate by age and activity", hm + "</div>"), unsafe_allow_html=True)
+    r2.markdown(card("Revenue at risk", donut(lost_share, f"of the balance held by the selected customers left with churned customers ({lost_bal / 1e6:.1f}M)"), 1), unsafe_allow_html=True)
+    with r3:
+        st.markdown('<div class="ct">Country map: click a country</div>', unsafe_allow_html=True)
+        ver = st.session_state.get("map_ver", 0)
+        fig = country_map(churn_table(df, "Geography"))
+        pts = []
+        if fig is not None:
+            try:
+                ev = st.plotly_chart(fig, on_select="rerun", selection_mode="points", key=f"map{ver}")
+            except TypeError:
+                ev = None
+                st.plotly_chart(fig)
+            try:
+                pts = ev["selection"]["points"]
+            except Exception:
+                pts = []
+        else:
+            st.info("Install plotly to see the map: pip install plotly")
+        choice = st.radio("Country", ["All", "France", "Germany", "Spain"], horizontal=True, label_visibility="collapsed")
+        country = ISO.get(pts[0].get("location"), choice) if pts else choice
+        if pts and st.button("Reset map selection"):
+            st.session_state["map_ver"] = ver + 1
+            st.rerun()
+        st.markdown(country_panel(df, country), unsafe_allow_html=True)
+
+    q1, q2, q3 = st.columns(3)
+    age_t = churn_table(df, "AgeGroup").set_index("AgeGroup").reindex(AGE_ORDER).dropna().reset_index()
+    rows = "".join(hbar(r["AgeGroup"].split(" (")[0], r["ChurnRate"], risk_color(r["ChurnRate"], OVERALL_RATE), None, 96, 1.6)
+                   for _, r in age_t.iterrows())
+    q1.markdown(card(f"Churn by age group (average {OVERALL_RATE:.2f}%)", rows), unsafe_allow_html=True)
+
+    groups = [("Germany", df["Geography"] == "Germany"), ("Age 46-60", df["AgeGroup"] == MID),
+              ("Inactive", df["ActivityStatus"] == "Inactive"), ("1 product", df["NumOfProducts"] == 1)]
+    prs = "".join(paired(n, pct(int(m.sum()), total), pct(int(df.loc[m, "Exited"].sum()), churned)) for n, m in groups)
+    q2.markdown(card("Share of customers vs share of churn", prs + '<div class="ks">Blue = % of customers, red = % of churn</div>', 1), unsafe_allow_html=True)
+
+    combos = []
+    for c1_, c2_ in [("AgeGroup", "ActivityStatus"), ("Geography", "AgeGroup"), ("Geography", "ActivityStatus")]:
+        g = df.groupby([c1_, c2_], observed=True)["Exited"].agg(n="count", ch="sum").reset_index()
+        for _, rw in g[g["n"] >= 100].iterrows():
+            combos.append((f"{rw[c1_]} + {rw[c2_]}".replace(" (46-60)", "").replace(" (30-45)", "").replace(" (<30)", "").replace(" (>60)", ""), pct(rw["ch"], rw["n"]), int(rw["n"])))
+    combos = sorted(combos, key=lambda x: -x[1])[:4]
+    top_rows = "".join(hbar(n, v, risk_color(v, OVERALL_RATE), f"{v:.1f}%", 150, 1.2) for n, v, _ in combos)
+    q3.markdown(card("Highest-risk segments (groups of 100+)", top_rows or '<div class="ks">No groups of 100+ customers</div>', 2), unsafe_allow_html=True)
+
+    with st.expander("More overview charts"):
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("Total Customers", f"{total:,}")
+        c2.metric("Retained", f"{retained:,}")
+        c3.metric("Churned", f"{churned:,}")
+        c4.metric("Churn Rate", f"{rate:.2f}%", delta=f"{rate - OVERALL_RATE:+.2f} pts vs all customers",
+                  delta_color="inverse")
+
+        left, right = st.columns(2)
+        with left:
+            st.pyplot(pie_churn(df))
+        with right:
+            st.subheader("Customers by Country")
+            st.bar_chart(df["Geography"].value_counts())
+            st.subheader("Churn Rate by Gender")
+            st.pyplot(bar_churn(churn_table(df, "Gender"), "Gender", "Churn Rate by Gender", OVERALL_RATE))
+
+        st.subheader("Churn by Customer Activity and Number of Products")
+        a, b = st.columns(2)
+        with a:
+            st.pyplot(bar_churn(churn_table(df, "ActivityStatus"), "ActivityStatus",
+                                "Active vs Inactive", OVERALL_RATE))
+        with b:
+            st.pyplot(bar_churn(churn_table(df, "NumOfProducts"), "NumOfProducts",
+                                "By Number of Products", OVERALL_RATE))
+            st.caption("Groups with 3 and 4 products are small, so read them carefully.")
 
 # ---------------- Tab 2: Geography ----------------
 with tab2:
