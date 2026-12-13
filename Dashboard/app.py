@@ -70,7 +70,34 @@ elif status_f == "Retained only":
 
 st.sidebar.caption(f"{len(df):,} of {len(full):,} customers selected")
 
-st.markdown('<div style="font-size:26px;font-weight:700;margin-bottom:4px">European Bank <span style="color:#2DD4BF">/ Churn Intelligence</span></div>', unsafe_allow_html=True)
+
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap');
+
+.dashboard-main-title {
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-size: 28px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    letter-spacing: -0.8px;
+    margin: 6px 0 5px 0;
+    padding: 5px 0;
+    color: #F8FAFC;
+    overflow: visible;
+}
+
+.dashboard-main-title span {
+    color: #2DD4BF;
+}
+</style>
+
+<div class="dashboard-main-title">
+    European Bank <span>/ Churn Intelligence</span>
+</div>
+""", unsafe_allow_html=True)
+
+st.caption("Dataset: France, Germany and Spain, year 2025. Findings describe associations, not proven causes.")
 st.caption("Dataset: France, Germany and Spain, year 2025. Findings describe associations, not proven causes.")
 
 if df.empty:
